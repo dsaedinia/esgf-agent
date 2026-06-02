@@ -3,7 +3,7 @@ def explain_branded_variable(branded_variable_name: str) -> dict:
 
     Parses a branded variable name (e.g. "tas_tavg-h2m-hxy-u") into its
     four label components — temporal, vertical, horizontal, and area —
-    using the label definitions from Taylor et al. Appendix F (Tables F1–F4),
+    using the label definitions from Taylor et al. Appendix F (Tables F1-F4),
     and returns a plain-language description of each. Use when the user asks
     what a branded variable name means or how to read one.
 
