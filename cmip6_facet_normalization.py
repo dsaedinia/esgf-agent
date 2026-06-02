@@ -7,10 +7,22 @@ values (variable, scenario, institution, frequency, source_id).
 # --- Canonical ESGF facet mappings ---
 
 SCENARIO_MAP = {
-    "ssp126": ["ssp1-2.6", "ssp126", "1.26 scenario", "low forcing scenario"],
+    "ssp126": [
+        "ssp1-2.6",
+        "ssp126",
+        "1.26 scenario",
+        "low forcing scenario",
+        "low emissions scenario",
+    ],
     "ssp245": ["ssp2-4.5", "ssp245", "2.45 scenario", "medium forcing scenario"],
     "ssp370": ["ssp3-7.0", "ssp370", "3.70 scenario", "high forcing scenario"],
-    "ssp585": ["ssp5-8.5", "ssp585", "5.85 scenario", "very high forcing scenario"],
+    "ssp585": [
+        "ssp5-8.5",
+        "ssp585",
+        "5.85 scenario",
+        "very high forcing scenario",
+        "high emissions scenario",
+    ],
     "dcppA-hindcast": [
         "dcppA-hindcast",
         "hindcast with historical forcing",
