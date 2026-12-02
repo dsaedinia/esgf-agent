@@ -9,11 +9,9 @@ dependencies = [
     "cmip7-data-request-api>=1.4",
     "gitpython>=3.1.50",
     "google-adk>=1.33.0",
-    "gradio>=6.14.0",
     "intake-esgf>=2026.4.28",
     "litellm>=1.84.0",
     "pandas>=3.0.3",
-    "transformers>=5.8.1",
 ]
 
 [build-system]
