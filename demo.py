@@ -3,9 +3,9 @@ from google.adk.runners import Runner
 from google.adk.sessions import InMemorySessionService
 from google.genai import types
 
-from cmip_agent.agent import root_agent
+from esgf_agent.agent import root_agent
 
-APP_NAME = "cmip_agent"
+APP_NAME = "esgf_agent"
 session_service = InMemorySessionService()
 runner = Runner(agent=root_agent, app_name=APP_NAME, session_service=session_service)
 

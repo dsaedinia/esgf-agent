@@ -135,7 +135,7 @@ available tools or answer directly."""
 
 root_agent = Agent(
     model=LiteLlm(model="ollama_chat/gemma4:latest"),
-    name="cmip_agent",
+    name="esgf_agent",
     description="This agent is to help users discover and relate CMIP6 and CMIP7 variables based on natural language queries. It can be used to find the best matching variable(s) for a given description, including its metadata.",
     instruction=SYSTEM_INSTRUCTION,
     tools=[
