@@ -1,19 +1,11 @@
 from google.adk.agents import Agent
 from google.adk.models.lite_llm import LiteLlm
 
-import find_cmip7_variables as cmip7
-from cmip6_facet_normalization import (
-    FREQUENCY_MAP,
-    INSTITUTION_MAP,
-    SCENARIO_MAP,
-    SOURCE_MAP,
-    _find_all_matches,
-)
-from emit_intake_esgf_code import emit_intake_esgf_code
-
-# Import local modules
-from explain_branded_variable import explain_branded_variable
-from find_variables import (
+from .tools import find_cmip7_variables as cmip7
+from .tools.cmip6_facet_normalization import normalize_esgf_facets
+from .tools.emit_intake_esgf_code import emit_intake_esgf_code
+from .tools.explain_branded_variable import explain_branded_variable
+from .tools.find_variables import (
     clone_or_update_tables_repo,
     create_cv_dataframe,
     find_best_match,
@@ -81,39 +73,6 @@ def find_variable_cmip7(phrase: str) -> list[dict]:
     """
     matches = cmip7.find_best_match(df_cmip7, phrase, collection_cmip7)
     return matches.to_dict("records")
-
-
-def normalize_esgf_facets(text: str) -> dict:
-    """Extract canonical CMIP6/ESGF facet values mentioned in a text query.
-
-    Scans the input for natural-language terms (e.g. "ssp5-8.5", "monthly",
-    "CanESM5") and maps them to their canonical ESGF facet values. Use this
-    before querying the ESGF data catalog so search filters use the correct
-    identifiers. For variable lookups, use find_variable instead.
-
-    Args:
-        text: Free-form user text, e.g. a query about CMIP6 data.
-
-    Returns:
-        Dict with keys among {"scenario", "institution", "frequency",
-        "source_id"}, each mapped to a list of canonical facet values found
-        in the text. Keys with no matches are omitted.
-
-    Example:
-        >>> normalize_esgf_facets("monthly data under ssp5-8.5 from CanESM5")
-        {'scenario': ['ssp585'], 'frequency': ['mon'], 'source_id': ['CanESM5']}
-    """
-    result = {}
-    for key, mapping in (
-        ("scenario", SCENARIO_MAP),
-        ("institution", INSTITUTION_MAP),
-        ("frequency", FREQUENCY_MAP),
-        ("source_id", SOURCE_MAP),
-    ):
-        found = _find_all_matches(text, mapping)
-        if found:
-            result[key] = found
-    return result
 
 
 ########
