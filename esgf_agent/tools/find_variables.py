@@ -8,8 +8,6 @@ import pandas as pd
 # import spacy
 from git import Repo
 
-# Load global models
-# nlp = spacy.load("en_core_web_sm")
 
 # ACCEPT_PERCENTILE = 0.70
 TOP_K_QUERY = 20
