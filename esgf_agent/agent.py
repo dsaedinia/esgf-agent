@@ -104,16 +104,24 @@ OTHER FACETS:
 When the user mentions scenarios, models, institutions, or data frequencies, 
 call normalize_esgf_facets to convert those terms to canonical ESGF values. NOTE: These will be CMIP6 values, even if the user is asking about CMIP7, since ESGF facets are still based on CMIP6.
 
-CODE GENERATION:
+CODE GENERATION (CMIP6 only):
 When the user asks for Python code or a runnable script to search or download
-ESGF data, call emit_intake_esgf_code using canonical values resolved from
-prior tool calls. Pass [] for any facets the user has not specified. Do not
-infer or auto-fill facet values the user did not explicitly mention — this
-includes activity_drs values such as "CMIP" or "ScenarioMIP".
+ESGF data, call emit_intake_esgf_code using canonical values from earlier tool
+calls:
+- variable_id from find_variable → variables
+- normalize_esgf_facets results: scenario → experiments, source_id → sources,
+  frequency → frequencies, institution → institutions
+- For time resolution ("monthly", "daily"), use frequencies. Only pass tables if
+  the user names a specific CMIP6 table (e.g. "Omon").
+Pass [] for any facet the user has not specified. Do not infer or auto-fill
+values the user did not mention, including activity_drs such as "CMIP".
 
-If only variable_id has been specified, recommend that the user provide at
-least one more constraint (e.g. experiment, model, or table) to keep the
-search manageable — but still generate the code if they want to proceed.
+If only variable_id has been specified, suggest adding at least one more
+constraint (experiment, model, or frequency), but still generate the code if the
+user wants to proceed.
+
+If the request involves a CMIP7 variable, do NOT call emit_intake_esgf_code.
+Explain that intake-esgf does not support CMIP7 data yet.
 
 Return the emitted script directly to the user.
 
