@@ -1,3 +1,5 @@
+import os
+
 from google.adk.agents import Agent
 from google.adk.models.lite_llm import LiteLlm
 
@@ -25,6 +27,8 @@ collection = get_collection(
 df_cmip7 = cmip7.get_cmip7_variables()
 collection_cmip7 = cmip7.get_collection(df_cmip7)
 
+# Getting model from the env
+MODEL = os.getenv("ESGF_AGENT_MODEL", "ollama_chat/gemma4:latest")
 ##################
 # TOOLS
 #################
@@ -91,7 +95,7 @@ When the user asks about a climate variable, determine which CMIP version they w
   "across versions"), call BOTH tools for each variable mentioned.
 - If the CMIP version is NOT specified, DO NOT guess and DO NOT call any 
   variable lookup tool. Instead, ask the user which version they want.
-- If the user mentions a variable-ID that is known, use the. appropriate tool to confirm the metadata and provide a summary in plain language.
+- If the user mentions a variable-ID that is known, use the appropriate tool to confirm the metadata and provide a summary in plain language.
 
 For queries mentioning multiple variables, call the appropriate tool(s) once 
 per variable.
@@ -134,7 +138,7 @@ available tools or answer directly."""
 
 
 root_agent = Agent(
-    model=LiteLlm(model="ollama_chat/gemma4:latest"),
+    model=LiteLlm(model=MODEL),
     name="esgf_agent",
     description="This agent is to help users discover and relate CMIP6 and CMIP7 variables based on natural language queries. It can be used to find the best matching variable(s) for a given description, including its metadata.",
     instruction=SYSTEM_INSTRUCTION,
