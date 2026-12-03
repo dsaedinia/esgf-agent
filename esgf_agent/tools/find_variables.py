@@ -98,7 +98,13 @@ def get_collection(
                 ids.append(f"{variable}:{col}")
                 docs.append(value)
                 metas.append({"variable_id": variable})
-    collection.add(ids=ids, documents=docs, metadatas=metas)
+    BATCH_SIZE = 5000
+    for i in range(0, len(ids), BATCH_SIZE):
+        collection.add(
+            ids=ids[i : i + BATCH_SIZE],
+            documents=docs[i : i + BATCH_SIZE],
+            metadatas=metas[i : i + BATCH_SIZE],
+        )
     return collection
 
 
