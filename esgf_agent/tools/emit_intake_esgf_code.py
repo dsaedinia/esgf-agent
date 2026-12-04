@@ -61,6 +61,7 @@ cat = ESGFCatalog()
 {assignments}
 
 search_results = cat.search(
+    project="CMIP6",
     {search_lines}
 )
 {dedupe}
