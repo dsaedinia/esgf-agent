@@ -49,7 +49,8 @@ def find_variable(phrase: str) -> list[dict]:
 
     Returns:
         Up to 10 candidate matches, each with variable_id, long_name,
-        standard_name, and similarity_score (0-1, higher = better match).
+        standard_name, units, every available frequency and table_id
+        (as lists), and similarity_score (0-1, higher = better match).
     """
     matches = find_best_match(df, phrase, collection)
     return matches.to_dict("records")

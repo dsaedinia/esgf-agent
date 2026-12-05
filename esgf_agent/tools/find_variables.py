@@ -41,9 +41,13 @@ def _parse_table_json(table_path: Path) -> pd.DataFrame:
     # if a json conforms to the expected format, it will have this as a key
     if "variable_entry" not in data:
         return pd.DataFrame()
-    # we want each variable's dict, but also the key as a 'variable_id'
+
+    table_id = data["Header"]["table_id"].replace("Table ", "")
     df = pd.DataFrame(
-        [dict(variable_id=v, **row) for v, row in data["variable_entry"].items()]
+        [
+            dict(variable_id=v, table_id=table_id, **row)
+            for v, row in data["variable_entry"].items()
+        ]
     )
     return df
 
@@ -60,10 +64,14 @@ def create_cv_dataframe(repo: Repo) -> pd.DataFrame:
         .fillna("")
         .reset_index(drop=True)
     )
+    # Collect every frequency and table each variable appears in
+    frequencies = df.groupby("variable_id")["frequency"].agg(lambda x: sorted(set(x)))
+    tables = df.groupby("variable_id")["table_id"].agg(lambda x: sorted(set(x)))
 
-    # Remove duplicate variable_ids, keeping only the first occurrence
+    # Keep one row per variable (first occurrence), then attach the full lists
     df = df.drop_duplicates(subset="variable_id", keep="first")
-
+    df["frequency"] = df["variable_id"].map(frequencies)
+    df["table_id"] = df["variable_id"].map(tables)
     return df
 
 
