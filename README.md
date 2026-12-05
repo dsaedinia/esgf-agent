@@ -105,10 +105,10 @@ esgf_agent/
 
 ## Known limitations
 
-- **No code generation for CMIP7.** intake-esgf does not support CMIP7 yet, so the agent explains CMIP7 variables but won't write retrieval code for them.
-- **ESGF search values use CMIP6 names**, even for CMIP7 questions, because that is what the ESGF index uses.
-- **Facet matching uses a curated synonym list** and currently covers a limited set of scenarios, models and institutions.
-- **Small local models** may describe their reasoning in replies or call tools less reliably than larger models.
+- **CMIP7 code generation not yet available.** intake-esgf supports CMIP7, but the agent hasn't been tested with it yet, so it explains CMIP7 variables but only writes retrieval code for CMIP6.
+- **CMIP6 by default.** A bare variable ID like `tas` is assumed to be CMIP6. Mention CMIP7 explicitly to search CMIP7 variables.
+- **Facet matching covers CMIP6 only.** It recognizes all official CMIP6 IDs (from `CMIP6_CV.json`) plus a small curated list of commonly used synonyms/terminology (e.g. "high emissions scenario"). We are currently making efforts to expand the curated list.
+- **Small local models** may describe their reasoning in replies or call tools less reliably than larger models. However, final outputs and conclusions should remain the same.
 
 ## Citation
 

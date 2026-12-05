@@ -1,3 +1,8 @@
+import json
+from pathlib import Path
+
+from .find_variables import clone_or_update_tables_repo
+
 """ESGF facet normalization for CMIP6 queries.
 
 Matches natural-language terms in user text against canonical ESGF facet
@@ -38,6 +43,11 @@ SCENARIO_MAP = {
         "historical",
         "historical forcing",
         "historical climate data",
+    ],
+    "piControl": [
+        "pre-industrial control",
+        "pre industrial control",
+        "preindustrial control",
         "pre industrial scenario",
     ],
 }
@@ -45,7 +55,6 @@ SCENARIO_MAP = {
 INSTITUTION_MAP = {
     "MPI-M": ["max planck institute", "mpi-m"],
     "NCAR": ["national center for atmospheric research", "ncar"],
-    "CESM": ["community earth system model", "cesm"],
     "IPSL": ["institut pierre-simon laplace", "ipsl", "ipsl-cm"],
     "UCI": ["university of california, irvine", "uc irvine", "uci"],
 }
@@ -112,6 +121,42 @@ SOURCE_MAP = {
         "ipsl-cm6a-lr",
         "ipsl cm6a lr",
     ],
+}
+
+# loader
+# Official CMIP6 IDs that are also CMIP6 variable names; matching them would
+# cause false positives (e.g. institution "UA" vs eastward wind "ua").
+AMBIGUOUS_IDS = {"UA"}
+
+
+def _load_cv_ids() -> dict[str, list[str]]:
+    """Official CMIP6 IDs for each facet, from CMIP6_CV.json in the CMOR tables repo."""
+    repo = clone_or_update_tables_repo()
+    cv_path = Path(repo.working_dir) / "Tables" / "CMIP6_CV.json"
+    cv = json.loads(cv_path.read_text())["CV"]
+    return {
+        "scenario": list(cv["experiment_id"]),
+        "source_id": list(cv["source_id"]),
+        "institution": list(cv["institution_id"]),
+        "frequency": list(cv["frequency"]),
+    }
+
+
+def _with_official_ids(curated: dict, ids: list[str]) -> dict:
+    """Curated synonyms plus every official ID as an alias for itself."""
+    merged = {key: list(aliases) for key, aliases in curated.items()}
+    for id_ in ids:
+        if id_ not in AMBIGUOUS_IDS:
+            merged.setdefault(id_, []).append(id_)
+    return merged
+
+
+_CV_IDS = _load_cv_ids()
+FACET_MAPS = {
+    "scenario": _with_official_ids(SCENARIO_MAP, _CV_IDS["scenario"]),
+    "institution": _with_official_ids(INSTITUTION_MAP, _CV_IDS["institution"]),
+    "frequency": _with_official_ids(FREQUENCY_MAP, _CV_IDS["frequency"]),
+    "source_id": _with_official_ids(SOURCE_MAP, _CV_IDS["source_id"]),
 }
 
 
@@ -194,8 +239,8 @@ def normalize_esgf_facets(text: str) -> dict:
         text: Free-form user text, e.g. a query about CMIP6 data.
 
     Returns:
-        Dict with keys among {"scenario", "institution", "frequency",
-        "source_id"}, each mapped to a list of canonical facet values found
+        Dict with keys among {"scenario" (any CMIP6 experiment_id), "institution",
+        "frequency", "source_id"}, ... each mapped to a list of canonical facet values found
         in the text. Keys with no matches are omitted.
 
     Example:
@@ -203,12 +248,7 @@ def normalize_esgf_facets(text: str) -> dict:
         {'scenario': ['ssp585'], 'frequency': ['mon'], 'source_id': ['CanESM5']}
     """
     result = {}
-    for key, mapping in (
-        ("scenario", SCENARIO_MAP),
-        ("institution", INSTITUTION_MAP),
-        ("frequency", FREQUENCY_MAP),
-        ("source_id", SOURCE_MAP),
-    ):
+    for key, mapping in FACET_MAPS.items():
         found = _find_all_matches(text, mapping)
         if found:
             result[key] = found
