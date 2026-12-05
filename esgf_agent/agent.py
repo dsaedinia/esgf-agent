@@ -107,7 +107,7 @@ language.
 
 OTHER FACETS:
 When the user mentions scenarios, models, institutions, or data frequencies, 
-call normalize_esgf_facets to convert those terms to canonical ESGF values. NOTE: These will be CMIP6 values, even if the user is asking about CMIP7, since ESGF facets are still based on CMIP6.
+call normalize_esgf_facets to convert those terms to canonical ESGF values. NOTE: normalize_esgf_facets returns CMIP6 values only.
 
 CODE GENERATION (CMIP6 only):
 When the user asks for Python code or a runnable script to search or download
@@ -126,7 +126,7 @@ constraint (experiment, model, or frequency), but still generate the code if the
 user wants to proceed.
 
 If the request involves a CMIP7 variable, do NOT call emit_intake_esgf_code.
-Explain that intake-esgf does not support CMIP7 data yet.
+Explain that this agent does not generate CMIP7 retrieval code yet.
 
 Return the emitted script directly to the user.
 

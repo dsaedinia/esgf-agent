@@ -12,7 +12,7 @@ def emit_intake_esgf_code(
 ) -> str:
     """Emit a runnable intake-esgf script that searches and downloads CMIP6 datasets.
 
-    CMIP6 only: intake-esgf does not support CMIP7 yet. Use this AFTER resolving
+    CMIP6 only: CMIP7 code generation has not yet been tested on this agent yet and cannot gurantee support. Use this AFTER resolving
     natural-language terms with find_variable and normalize_esgf_facets. Only
     pass facets the user explicitly mentioned; empty lists are dropped.
 
