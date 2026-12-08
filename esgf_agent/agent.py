@@ -118,8 +118,7 @@ calls:
   frequency → frequencies, institution → institutions
 - For time resolution ("monthly", "daily"), use frequencies. Only pass tables if
   the user names a specific CMIP6 table (e.g. "Omon").
-Pass [] for any facet the user has not specified. Do not infer or auto-fill
-values the user did not mention, including activity_drs such as "CMIP".
+Pass [] for any facet the user has not specified. Set download=True only if the user asks to download, load, or get the data. For requests to search, find, list, or check what's available, set download=False. If unclear, use download=False and mention that you can add the download step. Do not infer or auto-fill values the user did not mention, including activity_drs such as "CMIP".
 
 If only variable_id has been specified, suggest adding at least one more
 constraint (experiment, model, or frequency), but still generate the code if the

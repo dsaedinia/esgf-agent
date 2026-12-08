@@ -9,6 +9,7 @@ def emit_intake_esgf_code(
     mip: list[str] = [],
     activities: list[str] = [],
     grids: list[str] = [],
+    download: bool = False,
 ) -> str:
     """Emit a runnable intake-esgf script that searches and downloads CMIP6 datasets.
 
@@ -28,6 +29,8 @@ def emit_intake_esgf_code(
         mip:          mip_era values, e.g. ["CMIP6"].
         activities:   activity_drs values, e.g. ["CMIP", "ScenarioMIP"].
         grids:        grid_label values, e.g. ["gn", "gr"].
+        download:     True only if the user wants the data downloaded/loaded;
+                      False for search-only (lists matching datasets).
 
     Returns:
         A Python script string the user can run as-is.
@@ -53,6 +56,12 @@ def emit_intake_esgf_code(
         if members
         else "# Keep one ensemble member per model\nsearch_results.remove_ensembles()\n"
     )
+    download_lines = (
+        "\n# Download to ${HOME}/.esgf (if not already present) and load as a dict of xarray Datasets\n"
+        "dsd = search_results.to_dataset_dict()\n"
+        if download
+        else ""
+    )
 
     return f"""from intake_esgf import ESGFCatalog
 
@@ -66,7 +75,4 @@ search_results = cat.search(
 )
 {dedupe}
 print(search_results.df)
-
-# Download to ${{HOME}}/.esgf (if not already present) and load as a dict of xarray Datasets
-dsd = search_results.to_dataset_dict()
-"""
+{download_lines}"""
