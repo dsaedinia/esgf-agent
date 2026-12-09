@@ -136,8 +136,3 @@ esgf_agent/
 - **CMIP6 by default.** A bare variable ID like `tas` is assumed to be CMIP6. Mention CMIP7 explicitly to search CMIP7 variables.
 - **Facet matching covers CMIP6 only.** It recognizes all official CMIP6 IDs (from `CMIP6_CV.json`) plus a small curated list of commonly used synonyms/terminology (e.g. "high emissions scenario"). We are currently making efforts to expand the curated list.
 - **Small local models** may describe their reasoning in replies or call tools less reliably than larger models.
-
-
-## License
-
-License: to be added. Please contact the authors before reusing this code.
